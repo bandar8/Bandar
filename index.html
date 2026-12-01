@@ -934,6 +934,7 @@ function route(){
     }
     content.querySelectorAll('.sub-card,.sub-flat,.g-card,.sec-card').forEach((el,i)=>el.style.setProperty('--item-index',i));
     updateCloudEvidenceStat();
+    setTimeout(updateCloudEvidenceStat,0);
     content.classList.remove('route-enter');
     void content.offsetWidth;
     content.classList.add('route-enter');
