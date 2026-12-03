@@ -662,9 +662,87 @@ section#contact h2, section#contact > .contact-inner > p, section#contact .thank
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 </style>
+
+<style id="athar-identity-preview">
+/* نسخة معاينة فقط: الحفاظ على تصميم Bandar مع تطبيق هوية أثر وإنجاز */
+:root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
+  --primary: #1F8A83;
+  --primary-foreground: #FFFFFF;
+  --secondary: #D7EEE8;
+  --muted: #EDF7F4;
+  --muted-foreground: #587276;
+  --border: #C8DEDA;
+  --card: #FFFDF7;
+  --foreground: #16383D;
+  --gold: #D49A45;
+  --hero-deep: #082F35;
+  --hero-mid: #0D454B;
+  --background: #F4F1E8;
+  --lab: #1F8A83;
+  --reaction: #D49A45;
+  --molecule: #65C4B5;
+}
+html { color-scheme: light; }
+body { background: #F4F1E8 !important; color: #16383D !important; font-family: 'IBM Plex Sans Arabic', sans-serif; line-height: 1.7; }
+h1, h2, h3, h4, .font-display { font-family: 'IBM Plex Sans Arabic', sans-serif !important; text-wrap: pretty; }
+p, a, button, input, select, textarea { text-wrap: pretty; }
+.hero-title { font-size: clamp(3.2rem, 7vw, 6.5rem) !important; line-height: 1.16 !important; letter-spacing: 0 !important; }
+.hero-title .title-line { display: block; white-space: nowrap; }
+.hero-lede { max-width: 620px; line-height: 1.9 !important; }
+.sec-card h3, .gallery-lab-head h3, .contact-inner h2 { line-height: 1.5 !important; }
+.sec-card p, .gallery-lab-head p, .contact-inner > p { line-height: 1.85 !important; }
+.site .brand-name { white-space: nowrap; }
+.site, header.site { background: #082F35 !important; }
+.site .brand-name, .site .top-nav a, .site .top-nav button, .site .cloud-btn { color: #F4F1E8 !important; }
+.site .brand-icon { background: #D49A45 !important; color: #082F35 !important; }
+.hero-modern, #top.hero-modern { background: linear-gradient(120deg, #082F35 0%, #0D454B 48%, #1F8A83 100%) !important; }
+.hero-modern .hero-kicker { border-color: #65C4B555; background: #FFFFFF12; color: #E9F5F1; }
+.hero-modern .hero-title { color: #F4F1E8 !important; }
+.hero-modern .hero-name-pill { background: #D49A45; color: #082F35; }
+.hero-modern .hero-lede { color: #D7EEE8 !important; }
+.hero-modern .btn.solid { background: #D49A45; border-color: #D49A45; color: #082F35; }
+.hero-modern .btn.ghost { color: #F4F1E8; border-color: #65C4B577; background: #FFFFFF0D; }
+.hero-trust { color: #B8DED7; }
+.stats { background: #082F35 !important; }
+.stat-card { background: #0D454B !important; border-color: #2D5D61 !important; }
+.stat-val, .stat-icon { color: #1F8A83 !important; }
+.stat-cloud .stat-val { color: #D49A45 !important; }
+.lab-pattern { background-color: #F4F1E8 !important; }
+section#intro { background: #0D454B !important; background-image: none !important; }
+section#intro h2, section#intro .ayah { color: #E9C477 !important; }
+section#intro p.body { color: #D7EEE8 !important; }
+section#sections { background: #082F35 !important; border-color: #2D5D61 !important; }
+section#sections .sec-head h2, section#sections .sec-head p { color: #F4F1E8 !important; }
+.sec-card, .g-card, .c-card, .cloud-evidence-link { background: #0D454B !important; border-color: #2D5D61 !important; }
+.lab-pattern h2, .section-title, .sec-card h3 { color: #F4F1E8 !important; }
+.sec-card p, .sec-card .sec-num { color: #A9C4C2 !important; }
+.sec-card:before { background: linear-gradient(#1F8A83, #65C4B5); }
+section#gallery { background: #0D454B !important; background-image: none !important; }
+section#gallery .sec-head h2, section#gallery .sec-head p { color: #F4F1E8 !important; }
+section#gallery .gallery-lab-head { background: linear-gradient(135deg, #082F35, #0D454B) !important; border-color: #2D5D61 !important; }
+section#gallery .gallery-lab-head h3, section#gallery .gallery-lab-head p { color: #F4F1E8 !important; }
+section#gallery .gallery-readout span { background: #0D454B !important; border-color: #2D5D61 !important; }
+section#contact { background: #082F35 !important; border-color: #2D5D61 !important; }
+section#contact h2, section#contact > .contact-inner > p, section#contact .thanks { color: #F4F1E8 !important; }
+.cloud-evidence-action { color: #1F8A83 !important; border-color: #C8DEDA !important; }
+.cloud-evidence-preview-action { background: #FFFDF7 !important; }
+.site-footer { background: #062A30 !important; }
+@media (max-width: 640px) {
+  .hero-title { font-size: clamp(2.8rem, 13vw, 4.5rem) !important; line-height: 1.2 !important; }
+  .hero-title .title-line { white-space: normal; }
+  .hero-lede { font-size: 14px !important; line-height: 1.85 !important; }
+  .sec-card h3 { font-size: 17px !important; }
+  .sec-card p { font-size: 13px !important; }
+  .site-inner { gap: 10px !important; padding-inline: 14px !important; }
+  .site .brand-name { font-size: 14px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+</style>
 </head>
 <body dir="rtl" class="site-booting"><div aria-label="جاري تجهيز أثر وإنجاز" aria-live="polite" id="siteLoader" role="status"><div aria-hidden="true" class="site-beaker"><svg viewbox="0 0 140 170"><defs><lineargradient id="siteLiquidGradient" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#1f7a74"></stop><stop offset="55%" stop-color="#0d5964"></stop><stop offset="100%" stop-color="#d39a48"></stop></lineargradient><clippath id="siteBeakerClip"><path d="M42 28h56v18l24 82c3 12-6 24-19 24H37c-13 0-22-12-19-24l24-82z"></path></clippath></defs><path d="M42 28h56v18l24 82c3 12-6 24-19 24H37c-13 0-22-12-19-24l24-82z" fill="rgba(255,255,255,.62)" stroke="#0d5964" stroke-width="3"></path><path d="M37 28h66" stroke="#1f7a74" stroke-linecap="round" stroke-width="5"></path><g clip-path="url(#siteBeakerClip)"><path class="site-liquid" d="M10 104c18-10 29 5 45-1s26-9 42-1 26 5 43-3v65H10z" fill="url(#siteLiquidGradient)"></path><circle class="site-bubble site-bubble-one" cx="53" cy="119" r="4"></circle><circle class="site-bubble site-bubble-two" cx="80" cy="135" r="3"></circle><circle class="site-bubble site-bubble-three" cx="92" cy="111" r="2.5"></circle><circle class="site-bubble site-bubble-four" cx="66" cy="148" r="2"></circle></g><g opacity=".55" stroke="#0d5964" stroke-width="2"><path d="M32 78h15"></path><path d="M29 94h18"></path><path d="M25 110h22"></path><path d="M22 126h25"></path></g></svg></div><div class="site-loader-brand">CHEM <b>·</b> EDU</div><div class="site-loader-title" id="siteLoaderTitle">
-جاري تجهيز الملف</div><div class="site-loader-subtitle">CHEMISTRY · EDUCATION</div><div aria-hidden="true" class="site-progress"><span></span></div><div aria-hidden="true" class="site-progress-label" id="siteProgressLabel">0%</div></div>
+جاري تجهيز أثر وإنجاز</div><div class="site-loader-subtitle">CHEMISTRY · EDUCATION</div><div aria-hidden="true" class="site-progress"><span></span></div><div aria-hidden="true" class="site-progress-label" id="siteProgressLabel">0%</div></div>
 <header class="site">
 <div class="site-inner">
 <a class="brand-link" href="#top" onclick="return goHome(null)">
@@ -797,7 +875,7 @@ function renderHome(){
     <div class="in">
       <h2 class="font-display">المقدمة</h2>
       <p class="ayah">﴿ وَقُلِ اعْمَلُوا فَسَيَرَى اللَّهُ عَمَلَكُمْ وَرَسُولُهُ وَالْمُؤْمِنُونَ ﴾</p>
-      <p class="body">هذه منصة أثر وإنجاز. الكيمياء علمٌ يُقرّب الطالب من فهم العالم من حوله، ومهمتي أن أجعل كل تفاعل وكل معادلة بابًا للفضول والاكتشاف. هذا الملف يوثّق ما تحقق داخل الفصل والمختبر من ممارسات وشواهد وأثر ملموس في تعلّم الطلاب.</p>
+      <p class="body">هذه منصة أثر وإنجاز. الكيمياء علمٌ يُقرّب الطالب من فهم العالم من حوله، ومهمتي أن أجعل كل تفاعل وكل معادلة بابًا للفضول والاكتشاف. هذه المنصة توثّق ما تحقق داخل الفصل والمختبر من ممارسات وشواهد وأثر ملموس في تعلّم الطلاب.</p>
     </div>
   </section>
 
@@ -838,14 +916,14 @@ function renderHome(){
     <div class="contact-inner">
       <div class="contact-badge">${iconMarkup('graduation-cap')}</div>
       <h2 class="font-display">للتواصل</h2>
-      <p>سعيد باستقبال ملاحظاتكم واستفساراتكم حول الملف أو مادة الكيمياء</p>
+      <p>سعيد باستقبال ملاحظاتكم واستفساراتكم حول المنصة أو مادة الكيمياء</p>
       <div class="contact-grid">${contactHtml}</div>
-      <div class="thanks">${iconMarkup('star')} <span>شكرًا لزيارتكم ملف الإنجاز والأداء الوظيفي</span> ${iconMarkup('award')}</div>
+      <div class="thanks">${iconMarkup('star')} <span>شكرًا لزيارتكم أثر وإنجاز</span> ${iconMarkup('award')}</div>
     </div>
   </section>
 
   <footer class="site-foot">
-    <p class="font-display">ملف الإنجاز والأداء الوظيفي — ${teacher.name}</p>
+    <p class="font-display">أثر وإنجاز — ${teacher.name}</p>
     <p>${teacher.role}</p>
   </footer>
   `;
