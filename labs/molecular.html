@@ -144,7 +144,7 @@ button, input, select, textarea { font-family: inherit; }
 [dir="ltr"], .ltr, .formula, .equation, .chem-formula { unicode-bidi: isolate; }
 </style>
 </head>
-<body dir="rtl"><a class="portfolio-return" href="../#gallery" aria-label="العودة إلى معرض التجارب">← العودة إلى المعرض</a><header class="lab-suite" aria-label="تنقل المختبرات"><div class="lab-suite-main"><span class="lab-suite-kicker">مختبر تفاعلي · العناصر والتوزيع الإلكتروني</span><strong class="lab-suite-title">تدرج خواص العناصر</strong><span class="lab-suite-meta">التنقل بين المختبرات</span></div><span class="lab-suite-count">4 / 11</span><nav class="lab-suite-nav"><a href="molecular-structures.html" aria-label="المختبر السابق">السابق</a><a class="lab-suite-catalog" href="../labs.html">الكتالوج</a><a href="elements.html" aria-label="المختبر التالي">التالي</a></nav></header>
+<body dir="rtl"><a class="portfolio-return" href="../#gallery" aria-label="العودة إلى معرض التجارب">← العودة إلى المعرض</a><header class="lab-suite" aria-label="تنقل المختبرات"><div class="lab-suite-main"><span class="lab-suite-kicker">مختبر تفاعلي · العناصر والتوزيع الإلكتروني</span><strong class="lab-suite-title">تدرج خواص العناصر</strong><span class="lab-suite-meta">التنقل بين المختبرات</span></div><span class="lab-suite-count">4 / —</span><nav class="lab-suite-nav"><a href="molecular-structures.html" aria-label="المختبر السابق">السابق</a><a class="lab-suite-catalog" href="../labs.html">الكتالوج</a><a href="elements.html" aria-label="المختبر التالي">التالي</a></nav></header>
 <div id="confetti"></div>
 <header class="bar">
   <h1 id="title">تدرج خواص العناصر</h1>
@@ -472,5 +472,7 @@ function renderAll(){renderMap();renderLine();renderCmp();}
 $("subtitle").textContent=TITLES.map;
 renderAll();renderSIE();renderOct(false);newQ();
 </script>
+  <script src="../labs-data.js"></script>
+  <script src="../labs-count.js"></script>
 </body>
 </html>

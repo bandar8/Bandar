@@ -37,7 +37,7 @@ catalog.innerHTML = categories.map((category) => {
   const items = labs.filter((lab) => lab.category === category.id);
   return `<section class="group" data-group="${escapeHtml(category.id)}"><h2>${escapeHtml(category.title)}</h2><div class="grid">${items.map(cardHtml).join('')}</div></section>`;
 }).join('') + '<p class="empty" id="empty">لا توجد نتائج مطابقة للبحث.</p>';
-document.querySelector('.count').textContent = `${labs.length} تجربة ولعبة`;
+document.querySelector('.count').textContent = `${labs.length} مختبرًا وتجربة تفاعلية`;
 const search = document.querySelector('#search');
 const buttons = [...document.querySelectorAll('.filter')];
 const cards = [...document.querySelectorAll('.lab-card')];
