@@ -3,10 +3,21 @@ window.BANDAR_LAB_CATEGORIES = [
   { id: 'molecular', title: 'الجزيئات والروابط' },
   { id: 'elements', title: 'العناصر والتوزيع الإلكتروني' },
   { id: 'reactions', title: 'الأحماض والتفاعلات' },
+  { id: 'gas-laws', title: 'الغازات وقوانينها' },
   { id: 'games', title: 'ألعاب صفية' }
 ];
 
 window.BANDAR_LABS = [
+  {
+    id: 'gas-laws',
+    title: 'مختبر قوانين الغازات',
+    category: 'gas-laws',
+    description: 'استكشاف قوانين بويل وشارل وجاي-لوساك والقانون العام للغازات من خلال محاكاة تفاعلية ورسوم بيانية وتسجيل القراءات',
+    meta: 'كيمياء 2-1 · الدرس 7-1 ←',
+    icon: 'flask-conical',
+    preview: 'bars',
+    search: 'الغازات قوانين بويل شارل جاي لوساك القانون العام الضغط الحجم الحرارة'
+  },
   {
     id: 'ionic-metals-review',
     title: 'المركبات الأيونية والفلزات',

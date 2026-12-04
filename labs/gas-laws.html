@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبر قوانين الغازات | Bandar</title>
+<meta name="description" content="مختبر تفاعلي لاستكشاف قوانين بويل وشارل وجاي-لوساك والقانون العام للغازات.">
+<style>
+  :root{
+    --ink:#263247;--muted:#6A7487;--bg:#F8F9FB;--card:#FFFFFF;--line:#E2E6EE;--soft:#F0F2F7;
+    --b-l:#DDF1F3;--b-m:#9FD5DB;--b-d:#2C8795;
+    --c-l:#FBE7DE;--c-m:#F2B9A1;--c-d:#C8603F;
+    --g-l:#E6E7F8;--g-m:#B8BCEB;--g-d:#5D63B8;
+    --n-l:#E5F0DE;--n-m:#B6D4A6;--n-d:#4F8A3F;
+    --acc-l:var(--b-l);--acc-m:var(--b-m);--acc-d:var(--b-d);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","Tajawal","Segoe UI",Tahoma,sans-serif}
+  header{display:flex;align-items:center;gap:16px;padding:18px 24px 6px;flex-wrap:wrap}
+  .hex{width:54px;height:48px;background:var(--acc-l);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);display:grid;place-items:center;font-size:26px}
+  h1{font-family:"Tajawal","IBM Plex Sans Arabic",sans-serif;font-weight:700;font-size:30px;margin:0}
+  .kicker{color:var(--acc-d);font-weight:700;font-size:14px}
+  .by{margin-inline-start:auto;color:var(--muted);font-size:14px}
+  .by b{color:var(--n-d);font-family:"Tajawal",sans-serif;font-size:18px}
+  .tabs{display:flex;gap:8px;padding:8px 24px;flex-wrap:wrap}
+  .tab{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+  .tab[aria-selected=true]{background:var(--acc-d);color:#fff;border-color:var(--acc-d)}
+  main{display:grid;grid-template-columns:minmax(300px,1.1fr) minmax(280px,1fr);gap:16px;padding:8px 24px 16px}
+  @media (max-width:900px){main{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+  .law{background:var(--acc-l);border-color:var(--acc-m)}
+  .law h2{margin:0 0 4px;font-size:18px;color:var(--acc-d)}
+  .law p{margin:0;font-size:15px;line-height:1.7}
+  .formula{direction:ltr;font-family:"Cambria Math","Cambria",serif;font-size:26px;font-weight:700;text-align:center;margin-top:6px}
+  canvas{width:100%;display:block;border-radius:14px}
+  .stage{background:linear-gradient(#fff,#fbfcfe);border:1px solid var(--line)}
+  .read{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+  .r{background:var(--soft);border-radius:14px;padding:8px;text-align:center}
+  .r small{display:block;color:var(--muted);font-size:12px}
+  .r b{direction:ltr;display:block;font-family:"Cambria Math",serif;font-size:20px}
+  .r.lock{outline:2px dashed var(--acc-m)}
+  .ctrl{margin-top:12px}
+  .ctrl label{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin:10px 0 4px}
+  .ctrl label span{direction:ltr;font-family:"Cambria Math",serif;color:var(--acc-d)}
+  input[type=range]{width:100%;accent-color:var(--acc-d);direction:ltr}
+  .btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .btn{border:0;border-radius:12px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;background:var(--acc-d);color:#fff}
+  .btn.ghost{background:var(--soft);color:var(--ink)}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+  th{background:var(--acc-d);color:#fff;padding:6px}
+  td{border-bottom:1px solid var(--line);padding:6px;text-align:center;direction:ltr;font-family:"Cambria Math",serif}
+  .tip{background:#FBF1D9;border:1px solid #EDCF8A;border-radius:14px;padding:10px 12px;font-size:14px;margin-top:12px}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:6px 0 18px}
+</style>
+
+<style id="bandar-preview-integration">
+  :root{--ink:#123d47;--muted:#58717a;--bg:#f5faf9;--card:#fff;--line:#d4e6e4;--brand:#0d7b70;--soft:#e5f4f0;--gold:#d39a48}
+  body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif}
+  h1,.by b{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif}
+  .portfolio-return{position:sticky;top:10px;z-index:20;display:flex;gap:12px;align-items:center;justify-content:space-between;max-width:1120px;margin:10px auto 0;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:#ffffffeb;box-shadow:0 8px 22px rgba(18,61,71,.08);font-size:13px;font-weight:700;color:var(--brand);backdrop-filter:blur(8px)}
+  .portfolio-return nav{display:flex;gap:8px;flex-wrap:wrap}.portfolio-return a{color:inherit;text-decoration:none;border:1px solid var(--line);border-radius:9px;padding:6px 10px;background:var(--card)}.portfolio-return a:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+  @media(max-width:600px){.portfolio-return{margin-inline:12px;align-items:flex-start;flex-direction:column}.portfolio-return nav{width:100%}.portfolio-return a{flex:1;text-align:center}}
+</style>
+</head>
+<body><div class="portfolio-return"><span>مختبر تفاعلي · الغازات وقوانينها</span><nav><a href="../labs.html">← معرض المختبرات</a><a href="../index.html">الرئيسية</a></nav></div>
+<header>
+  <div class="hex" id="emo">🫧</div>
+  <div>
+    <div class="kicker">كيمياء 2-1 · الدرس <span dir="ltr">7-1</span></div>
+    <h1>مختبر قوانين الغازات</h1>
+  </div>
+</header>
+<nav class="tabs" role="tablist">
+  <button class="tab" data-m="boyle" aria-selected="true">🫧 بويل</button>
+  <button class="tab" data-m="charles" aria-selected="false">🔥 شارل</button>
+  <button class="tab" data-m="gay" aria-selected="false">🍲 جاي-لوساك</button>
+  <button class="tab" data-m="gen" aria-selected="false">🧩 القانون العام</button>
+</nav>
+<main>
+  <section class="card">
+    <canvas id="sim" class="stage" width="640" height="420" aria-label="أسطوانة غاز بمكبس"></canvas>
+    <div class="read">
+      <div class="r" id="rP"><small>الضغط P</small><b id="vP"></b></div>
+      <div class="r" id="rV"><small>الحجم V</small><b id="vV"></b></div>
+      <div class="r" id="rT"><small>الحرارة T</small><b id="vT"></b></div>
+      <div class="r"><small>PV / T</small><b id="vK"></b></div>
+    </div>
+    <div class="ctrl" id="ctrls"></div>
+  </section>
+  <section style="display:grid;gap:16px;align-content:start">
+    <div class="card law"><h2 id="lawName"></h2><p id="lawText"></p><div class="formula" id="lawF"></div></div>
+    <div class="card">
+      <canvas id="plot" width="560" height="300" aria-label="رسم بياني"></canvas>
+      <div class="btns">
+        <button class="btn" id="rec">➕ سجّل قراءة</button>
+        <button class="btn ghost" id="clr">🧹 مسح القراءات</button>
+      </div>
+      <table><thead><tr><th>#</th><th>P (atm)</th><th>V (L)</th><th>T (K)</th><th>PV/T</th></tr></thead><tbody id="tb"></tbody></table>
+      <div class="tip" id="tip"></div>
+    </div>
+  </section>
+</main>
+<footer>كيمياء 2-1 · قوانين الغازات — مختبر تفاعلي يعمل دون إنترنت · مختبر تفاعلي</footer>
+<script>
+const K = 1 * 10 / 300; // ثابت كمية الغاز: 1 atm × 10 L عند 300 K
+const S = { mode: "boyle", P: 1, V: 10, T: 300, rec: [] };
+const MODES = {
+  boyle: { name: "قانون بويل", e: "🫧", col: ["--b-l", "--b-m", "--b-d"], text: "حجم كمية محددة من الغاز يتناسب عكسياً مع الضغط عند ثبوت درجة الحرارة.", f: "P₁V₁ = P₂V₂", lock: "T", sl: ["V"], x: "V", y: "P", tip: "حرّك منزلق الحجم وسجّل 4 قراءات على الأقل، ثم لاحظ أن P × V يبقى ثابتاً والمنحنى نازل." },
+  charles: { name: "قانون شارل", e: "🔥", col: ["--c-l", "--c-m", "--c-d"], text: "حجم كمية محددة من الغاز يتناسب طردياً مع درجة حرارته بالكلفن عند ثبوت الضغط.", f: "V₁ / T₁ = V₂ / T₂", lock: "P", sl: ["T"], x: "T", y: "V", tip: "سخّن الغاز من 300 K إلى 600 K: هل تضاعف الحجم؟ لاحظ أن الخط المستقيم يمر بنقطة الأصل." },
+  gay: { name: "قانون جاي-لوساك", e: "🍲", col: ["--g-l", "--g-m", "--g-d"], text: "ضغط كمية محددة من الغاز يتناسب طردياً مع درجة حرارته بالكلفن عند ثبوت الحجم.", f: "P₁ / T₁ = P₂ / T₂", lock: "V", sl: ["T"], x: "T", y: "P", tip: "برّد الغاز ولاحظ سرعة الجسيمات ومؤشر الضغط. لماذا يُقاس ضغط الإطار وهو بارد؟" },
+  gen: { name: "القانون العام للغازات", e: "🧩", col: ["--n-l", "--n-m", "--n-d"], text: "يربط بين الضغط والحجم ودرجة الحرارة لكمية محددة من الغاز.", f: "P₁V₁ / T₁ = P₂V₂ / T₂", lock: "", sl: ["V", "T"], x: "T", y: "P", tip: "غيّر الحجم والحرارة معاً وتحقق من أن PV/T يبقى ثابتاً في جميع القراءات." },
+};
+const LIM = { V: [2, 20, 0.5, "L"], T: [100, 700, 10, "K"] };
+const $ = (id) => document.getElementById(id);
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+function setMode(m) {
+  S.mode = m; S.rec = []; S.V = 10; S.T = 300; solve();
+  const M = MODES[m];
+  document.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", b.dataset.m === m));
+  const r = document.documentElement.style;
+  r.setProperty("--acc-l", css(M.col[0])); r.setProperty("--acc-m", css(M.col[1])); r.setProperty("--acc-d", css(M.col[2]));
+  $("emo").textContent = M.e; $("lawName").textContent = M.name; $("lawText").textContent = M.text; $("lawF").textContent = M.f; $("tip").textContent = "💡 " + M.tip;
+  ["P", "V", "T"].forEach((k) => $("r" + k).classList.toggle("lock", M.lock === k));
+  $("ctrls").innerHTML = M.sl.map((k) => `<label>${k === "V" ? "الحجم" : "درجة الحرارة"} <span id="o${k}"></span></label><input type="range" id="s${k}" min="${LIM[k][0]}" max="${LIM[k][1]}" step="${LIM[k][2]}" value="${S[k]}">`).join("");
+  M.sl.forEach((k) => $("s" + k).addEventListener("input", (e) => { S[k] = +e.target.value; solve(); }));
+  solve();
+  draw(); table();
+}
+function solve() {
+  const m = S.mode;
+  if (m === "boyle") { S.T = 300; S.P = (K * S.T) / S.V; }
+  if (m === "charles") { S.P = 1; S.V = (K * S.T) / S.P; }
+  if (m === "gay") { S.V = 10; S.P = (K * S.T) / S.V; }
+  if (m === "gen") { S.P = (K * S.T) / S.V; }
+  $("vP").textContent = S.P.toFixed(2) + " atm"; $("vV").textContent = S.V.toFixed(1) + " L"; $("vT").textContent = S.T.toFixed(0) + " K";
+  $("vK").textContent = ((S.P * S.V) / S.T).toFixed(3);
+  ["V", "T"].forEach((k) => { if ($("o" + k)) $("o" + k).textContent = S[k] + " " + LIM[k][3] + (k === "T" ? "  (" + (S[k] - 273) + " °C)" : ""); });
+}
+// جسيمات
+const N = 40, parts = [];
+for (let i = 0; i < N; i++) parts.push({ x: Math.random(), y: Math.random(), a: Math.random() * Math.PI * 2 });
+const cv = $("sim"), cx = cv.getContext("2d"); cx.direction = "ltr";
+function frame() {
+  const W = cv.width, H = cv.height, d = css("--acc-d");
+  cx.clearRect(0, 0, W, H);
+  const bx = 150, bw = 260, by = 40, bh = 330;
+  const h = (S.V / 20) * (bh - 30);
+  const top = by + bh - h;
+  // الأسطوانة
+  cx.fillStyle = "#fff"; cx.strokeStyle = "#93A0B4"; cx.lineWidth = 3;
+  rr(bx, by, bw, bh, 14); cx.fill(); cx.stroke();
+  cx.fillStyle = css("--acc-l"); cx.fillRect(bx + 3, top, bw - 6, by + bh - top - 3);
+  // المكبس والذراع
+  cx.fillStyle = "#A7B2C2"; cx.fillRect(bx + bw / 2 - 7, 6, 14, top - 6);
+  cx.fillStyle = "#6E7C91"; cx.fillRect(bx + 3, top - 14, bw - 6, 14);
+  // الجسيمات
+  const sp = 0.004 * Math.sqrt(S.T / 300);
+  parts.forEach((p) => {
+    p.x += Math.cos(p.a) * sp * 2; p.y += Math.sin(p.a) * sp * (20 / S.V) * 2;
+    if (p.x < 0 || p.x > 1) { p.a = Math.PI - p.a; p.x = Math.min(1, Math.max(0, p.x)); }
+    if (p.y < 0 || p.y > 1) { p.a = -p.a; p.y = Math.min(1, Math.max(0, p.y)); }
+    cx.beginPath(); cx.fillStyle = d;
+    cx.arc(bx + 14 + p.x * (bw - 28), top + 12 + p.y * (by + bh - top - 26), 6, 0, Math.PI * 2); cx.fill();
+  });
+  // مقياس الضغط
+  const gx = 520, gy = 110, r = 58;
+  cx.fillStyle = "#fff"; cx.strokeStyle = "#6E7C91"; cx.lineWidth = 3; cx.beginPath(); cx.arc(gx, gy, r, 0, Math.PI * 2); cx.fill(); cx.stroke();
+  cx.strokeStyle = "#E2E6EE"; cx.lineWidth = 10; cx.beginPath(); cx.arc(gx, gy, r - 14, Math.PI, 0); cx.stroke();
+  const fr = Math.min(1, S.P / 5);
+  cx.strokeStyle = d; cx.beginPath(); cx.arc(gx, gy, r - 14, Math.PI, Math.PI + Math.PI * fr); cx.stroke();
+  const an = Math.PI + Math.PI * fr;
+  cx.strokeStyle = "#263247"; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(gx, gy); cx.lineTo(gx + Math.cos(an) * (r - 18), gy + Math.sin(an) * (r - 18)); cx.stroke();
+  cx.fillStyle = "#263247"; cx.font = "bold 16px Cambria Math, serif"; cx.textAlign = "center"; cx.fillText(S.P.toFixed(2) + " atm", gx, gy + 32);
+  // ميزان الحرارة
+  const tx = 505, ty = 200, th = 150, lv = (S.T - 100) / 600;
+  cx.fillStyle = "#fff"; cx.strokeStyle = "#93A0B4"; cx.lineWidth = 2; rr(tx, ty, 26, th, 13); cx.fill(); cx.stroke();
+  cx.fillStyle = "#C8603F"; cx.beginPath(); cx.arc(tx + 13, ty + th + 10, 20, 0, Math.PI * 2); cx.fill();
+  cx.fillRect(tx + 8, ty + th - 10 - lv * (th - 20), 10, lv * (th - 20) + 12);
+  cx.fillStyle = "#263247"; cx.fillText(S.T.toFixed(0) + " K", tx + 13, ty - 8);
+  // اللهب أو الثلج
+  if (S.T > 350) { cx.font = "34px Segoe UI Emoji"; cx.fillText("🔥", bx + bw / 2, by + bh + 34); }
+  if (S.T < 250) { cx.font = "34px Segoe UI Emoji"; cx.fillText("❄️", bx + bw / 2, by + bh + 34); }
+  requestAnimationFrame(frame);
+}
+function rr(x, y, w, h, r) { cx.beginPath(); cx.moveTo(x + r, y); cx.arcTo(x + w, y, x + w, y + h, r); cx.arcTo(x + w, y + h, x, y + h, r); cx.arcTo(x, y + h, x, y, r); cx.arcTo(x, y, x + w, y, r); cx.closePath(); }
+// الرسم البياني
+const pv = $("plot"), px = pv.getContext("2d"); px.direction = "ltr";
+function draw() {
+  const M = MODES[S.mode], W = pv.width, H = pv.height, L = 60, B = 40, R = 20, Tt = 20;
+  px.clearRect(0, 0, W, H);
+  const xr = M.x === "V" ? [0, 20] : [0, 700], yr = M.y === "P" ? [0, 5] : [0, 25];
+  const X = (v) => L + ((v - xr[0]) / (xr[1] - xr[0])) * (W - L - R), Y = (v) => H - B - ((v - yr[0]) / (yr[1] - yr[0])) * (H - B - Tt);
+  px.strokeStyle = "#E6E9F0"; px.lineWidth = 1;
+  for (let i = 0; i <= 5; i++) { const yy = Y(yr[0] + (i * (yr[1] - yr[0])) / 5); px.beginPath(); px.moveTo(L, yy); px.lineTo(W - R, yy); px.stroke(); }
+  px.strokeStyle = "#AAB3C2"; px.beginPath(); px.moveTo(L, Tt); px.lineTo(L, H - B); px.lineTo(W - R, H - B); px.stroke();
+  px.fillStyle = "#6A7487"; px.font = "13px Cambria Math, serif"; px.textAlign = "center";
+  for (let i = 0; i <= 5; i++) { const v = xr[0] + (i * (xr[1] - xr[0])) / 5; px.fillText(v, X(v), H - B + 18); }
+  px.textAlign = "right";
+  for (let i = 0; i <= 5; i++) { const v = yr[0] + (i * (yr[1] - yr[0])) / 5; px.fillText(v, L - 8, Y(v) + 4); }
+  px.textAlign = "center"; px.font = "bold 14px Cambria Math, serif";
+  px.fillText(M.x === "V" ? "V (L)" : "T (K)", (L + W - R) / 2, H - 6);
+  px.save(); px.translate(16, (Tt + H - B) / 2); px.rotate(-Math.PI / 2); px.fillText(M.y === "P" ? "P (atm)" : "V (L)", 0, 0); px.restore();
+  // المنحنى النظري
+  px.strokeStyle = css("--acc-m"); px.lineWidth = 2; px.setLineDash([6, 5]); px.beginPath();
+  for (let i = 0; i <= 100; i++) {
+    const xv = xr[0] + 0.01 + (i / 100) * (xr[1] - xr[0]);
+    let yv;
+    if (S.mode === "boyle") yv = (K * 300) / xv;
+    else if (S.mode === "charles") yv = (K * xv) / 1;
+    else if (S.mode === "gay") yv = (K * xv) / 10;
+    else yv = (K * xv) / S.V;
+    if (yv > yr[1]) continue;
+    i === 0 ? px.moveTo(X(xv), Y(yv)) : px.lineTo(X(xv), Y(yv));
+  }
+  px.stroke(); px.setLineDash([]);
+  // النقاط
+  const pts = S.rec.map((r) => [r[M.x], r[M.y]]).concat([[S[M.x], S[M.y]]]);
+  pts.forEach(([a, b], i) => { px.beginPath(); px.fillStyle = i === pts.length - 1 ? "#B04A6C" : css("--acc-d"); px.arc(X(a), Y(b), 6, 0, Math.PI * 2); px.fill(); });
+}
+function table() {
+  $("tb").innerHTML = S.rec.map((r, i) => `<tr><td>${i + 1}</td><td>${r.P.toFixed(2)}</td><td>${r.V.toFixed(1)}</td><td>${r.T.toFixed(0)}</td><td>${((r.P * r.V) / r.T).toFixed(3)}</td></tr>`).join("") || `<tr><td colspan="5" style="font-family:inherit;direction:rtl;color:#6A7487">لا توجد قراءات بعد — اضغط «سجّل قراءة»</td></tr>`;
+}
+document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.m)));
+$("rec").addEventListener("click", () => { S.rec.push({ P: S.P, V: S.V, T: S.T }); table(); draw(); });
+$("clr").addEventListener("click", () => { S.rec = []; table(); draw(); });
+setInterval(draw, 120);
+setMode("boyle"); frame();
+</script>
+</body>
+</html>
