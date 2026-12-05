@@ -8,10 +8,10 @@
 <style>
   :root{
     --ink:#263247;--muted:#6A7487;--bg:#F8F9FB;--card:#FFFFFF;--line:#E2E6EE;--soft:#F0F2F7;
-    --b-l:#DDF1F3;--b-m:#9FD5DB;--b-d:#2C8795;
-    --c-l:#FBE7DE;--c-m:#F2B9A1;--c-d:#C8603F;
+    --b-l:#DDF1F3;--b-m:#9FD5DB;--b-d:#1F7180;
+    --c-l:#FBE7DE;--c-m:#F2B9A1;--c-d:#B14E35;
     --g-l:#E6E7F8;--g-m:#B8BCEB;--g-d:#5D63B8;
-    --n-l:#E5F0DE;--n-m:#B6D4A6;--n-d:#4F8A3F;
+    --n-l:#E5F0DE;--n-m:#B6D4A6;--n-d:#3F7632;
     --acc-l:var(--b-l);--acc-m:var(--b-m);--acc-d:var(--b-d);
   }
   *{box-sizing:border-box}
@@ -70,13 +70,13 @@
     <h1>مختبر قوانين الغازات</h1>
   </div>
 </header>
-<nav class="tabs" role="tablist">
-  <button class="tab" data-m="boyle" aria-selected="true">🫧 بويل</button>
-  <button class="tab" data-m="charles" aria-selected="false">🔥 شارل</button>
-  <button class="tab" data-m="gay" aria-selected="false">🍲 جاي-لوساك</button>
-  <button class="tab" data-m="gen" aria-selected="false">🧩 القانون العام</button>
+<nav class="tabs" role="tablist" aria-label="قوانين الغازات">
+  <button class="tab" id="tab-boyle" role="tab" aria-controls="lab-content" aria-selected="true" tabindex="0" data-m="boyle">🫧 بويل</button>
+  <button class="tab" id="tab-charles" role="tab" aria-controls="lab-content" aria-selected="false" tabindex="-1" data-m="charles">🔥 شارل</button>
+  <button class="tab" id="tab-gay" role="tab" aria-controls="lab-content" aria-selected="false" tabindex="-1" data-m="gay">🍲 جاي-لوساك</button>
+  <button class="tab" id="tab-gen" role="tab" aria-controls="lab-content" aria-selected="false" tabindex="-1" data-m="gen">🧩 القانون العام</button>
 </nav>
-<main>
+<main id="lab-content" role="tabpanel" aria-labelledby="tab-boyle" tabindex="0">
   <section class="card">
     <canvas id="sim" class="stage" width="640" height="420" aria-label="أسطوانة غاز بمكبس"></canvas>
     <div class="read">
@@ -88,7 +88,7 @@
     <div class="ctrl" id="ctrls"></div>
   </section>
   <section style="display:grid;gap:16px;align-content:start">
-    <div class="card law"><h2 id="lawName"></h2><p id="lawText"></p><div class="formula" id="lawF"></div></div>
+    <div class="card law" aria-live="polite"><h2 id="lawName"></h2><p id="lawText"></p><div class="formula" id="lawF"></div></div>
     <div class="card">
       <canvas id="plot" width="560" height="300" aria-label="رسم بياني"></canvas>
       <div class="btns">
@@ -117,12 +117,17 @@ const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v
 function setMode(m) {
   S.mode = m; S.rec = []; S.V = 10; S.T = 300; solve();
   const M = MODES[m];
-  document.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", b.dataset.m === m));
+  document.querySelectorAll(".tab").forEach((b) => {
+    const active = b.dataset.m === m;
+    b.setAttribute("aria-selected", active);
+    b.tabIndex = active ? 0 : -1;
+  });
+  $("lab-content").setAttribute("aria-labelledby", `tab-${m}`);
   const r = document.documentElement.style;
   r.setProperty("--acc-l", css(M.col[0])); r.setProperty("--acc-m", css(M.col[1])); r.setProperty("--acc-d", css(M.col[2]));
   $("emo").textContent = M.e; $("lawName").textContent = M.name; $("lawText").textContent = M.text; $("lawF").textContent = M.f; $("tip").textContent = "💡 " + M.tip;
   ["P", "V", "T"].forEach((k) => $("r" + k).classList.toggle("lock", M.lock === k));
-  $("ctrls").innerHTML = M.sl.map((k) => `<label>${k === "V" ? "الحجم" : "درجة الحرارة"} <span id="o${k}"></span></label><input type="range" id="s${k}" min="${LIM[k][0]}" max="${LIM[k][1]}" step="${LIM[k][2]}" value="${S[k]}">`).join("");
+  $("ctrls").innerHTML = M.sl.map((k) => `<label id="l${k}" for="s${k}">${k === "V" ? "الحجم" : "درجة الحرارة"} <span id="o${k}"></span></label><input type="range" id="s${k}" aria-labelledby="l${k}" min="${LIM[k][0]}" max="${LIM[k][1]}" step="${LIM[k][2]}" value="${S[k]}">`).join("");
   M.sl.forEach((k) => $("s" + k).addEventListener("input", (e) => { S[k] = +e.target.value; solve(); }));
   solve();
   draw(); table();
@@ -221,7 +226,17 @@ function draw() {
 function table() {
   $("tb").innerHTML = S.rec.map((r, i) => `<tr><td>${i + 1}</td><td>${r.P.toFixed(2)}</td><td>${r.V.toFixed(1)}</td><td>${r.T.toFixed(0)}</td><td>${((r.P * r.V) / r.T).toFixed(3)}</td></tr>`).join("") || `<tr><td colspan="5" style="font-family:inherit;direction:rtl;color:#6A7487">لا توجد قراءات بعد — اضغط «سجّل قراءة»</td></tr>`;
 }
-document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.m)));
+const tabs = [...document.querySelectorAll(".tab")];
+tabs.forEach((b, index) => {
+  b.addEventListener("click", () => setMode(b.dataset.m));
+  b.addEventListener("keydown", (event) => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+    tabs[next].focus();
+    setMode(tabs[next].dataset.m);
+  });
+});
 $("rec").addEventListener("click", () => { S.rec.push({ P: S.P, V: S.V, T: S.T }); table(); draw(); });
 $("clr").addEventListener("click", () => { S.rec = []; table(); draw(); });
 setInterval(draw, 120);
