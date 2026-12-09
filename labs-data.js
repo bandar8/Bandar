@@ -161,7 +161,7 @@ window.BANDAR_LABS = [
   {
     id: 'reaction-types',
     title: 'تصنيف التفاعلات الكيميائية',
-    category: 'second-secondary',
+    category: 'first-secondary',
     topics: ['reactions'] ,
     description: 'تصنيف الأنواع الخمسة للتفاعلات وكتابة صيغها واستخدام سلاسل النشاط للتنبؤ بالإحلال الأحادي',
     meta: 'فتح الصفحة المستقلة ←',
