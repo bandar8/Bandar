@@ -20,14 +20,15 @@ body { direction: rtl; font-family: "IBM Plex Sans Arabic", Tahoma, Arial, sans-
 button, input, select, textarea { font-family: inherit; }
 [dir="ltr"], .ltr, .formula, .equation, .chem-formula { unicode-bidi: isolate; }
 </style>
-</head><body dir="rtl"><div class="wrap"><header class="top"><div><div class="catalog-links"><a class="back" href="index.html#gallery">← العودة إلى الصفحة الرئيسية</a><a class="back" href="references.html">المكتبة التعليمية</a></div><div class="eyebrow">CHEM · EDU / معرض التجارب</div><h1>جميع المختبرات التفاعلية</h1><p class="lead">استكشف المختبرات حسب الموضوع، أو ابحث عن المختبر المناسب مباشرة.</p></div><div class="count" aria-live="polite">—</div></header><div class="tools"><input aria-label="ابحث في المختبرات" id="search" placeholder="ابحث باسم المختبر أو الموضوع" type="search"/><button class="filter active" data-filter="all">الكل</button><button class="filter" data-filter="molecular">الجزيئات والروابط</button><button class="filter" data-filter="elements">العناصر والتوزيع</button><button class="filter" data-filter="reactions">الأحماض والتفاعلات</button><button class="filter" data-filter="gas-laws">الغازات وقوانينها</button><button class="filter" data-filter="games">ألعاب صفية</button></div><main id="catalog"></main></div><script src="labs-data.js"></script><script>
+<style id="stage-topic-catalog-style">.topic-filters{display:flex;flex-wrap:wrap;gap:10px;flex:1 1 100%}.group-description{color:var(--muted);margin:-8px 0 12px;font-size:13px}.group[hidden]{display:none!important}</style>
+</head><body dir="rtl"><div class="wrap"><header class="top"><div><div class="catalog-links"><a class="back" href="index.html#gallery">← العودة إلى الصفحة الرئيسية</a><a class="back" href="references.html">المكتبة التعليمية</a></div><div class="eyebrow">CHEM · EDU / معرض التجارب</div><h1>جميع المختبرات التفاعلية</h1><p class="lead">اختر المرحلة الدراسية، ثم صفِّ المختبرات حسب الموضوع العلمي أو ابحث باسم المختبر.</p></div><div class="count" aria-live="polite">—</div></header><div class="tools"><input aria-label="ابحث في المختبرات" id="search" placeholder="ابحث باسم المختبر أو الموضوع" type="search"/><button class="filter active" data-topic="all">كل الموضوعات</button><div class="topic-filters" id="topicFilters" aria-label="فلاتر الموضوعات العلمية"></div></div><main id="catalog"></main></div><script src="labs-data.js"></script><script>
 const labs = Array.isArray(window.BANDAR_LABS) ? window.BANDAR_LABS : [];
 const categories = Array.isArray(window.BANDAR_LAB_CATEGORIES) ? window.BANDAR_LAB_CATEGORIES : [];
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[char]));
-const cardHtml = (lab) => `
-  <a class="lab-card" data-category="${escapeHtml(lab.category)}" data-title="${escapeHtml(`${lab.title} ${lab.search || lab.description}`)}" href="labs/${encodeURIComponent(lab.id)}.html">
+	const cardHtml = (lab) => `
+	  <a class="lab-card" data-category="${escapeHtml(lab.category)}" data-topics="${escapeHtml((lab.topics || []).join(' '))}" data-title="${escapeHtml(`${lab.title} ${lab.search || lab.description}`)}" href="labs/${encodeURIComponent(lab.id)}.html">
     <span aria-hidden="true" class="lab-preview ${escapeHtml(lab.preview)}"><i></i></span>
     <span class="lab-icon"><i data-lucide="${escapeHtml(lab.icon)}"></i></span>
     <span class="lab-copy"><strong>${escapeHtml(lab.title)}</strong><small>${escapeHtml(lab.description)}</small><em>${escapeHtml(lab.meta)}</em></span>
@@ -35,19 +36,21 @@ const cardHtml = (lab) => `
 const catalog = document.querySelector('#catalog');
 catalog.innerHTML = categories.map((category) => {
   const items = labs.filter((lab) => lab.category === category.id);
-  return `<section class="group" data-group="${escapeHtml(category.id)}"><h2>${escapeHtml(category.title)}</h2><div class="grid">${items.map(cardHtml).join('')}</div></section>`;
+	  return `<section class="group" data-group="${escapeHtml(category.id)}"><h2>${escapeHtml(category.title)}</h2><p class="group-description">${escapeHtml(category.description || '')}</p><div class="grid">${items.map(cardHtml).join('')}</div></section>`;
 }).join('') + '<p class="empty" id="empty">لا توجد نتائج مطابقة للبحث.</p>';
 document.querySelector('.count').textContent = `${labs.length} مختبرًا وتجربة تفاعلية`;
 const search = document.querySelector('#search');
+const topics = Array.isArray(window.BANDAR_LAB_TOPICS) ? window.BANDAR_LAB_TOPICS : [];
+document.querySelector('#topicFilters').innerHTML = topics.map((topic) => `<button class="filter" data-topic="${escapeHtml(topic.id)}">${escapeHtml(topic.title)}</button>`).join('');
 const buttons = [...document.querySelectorAll('.filter')];
 const cards = [...document.querySelectorAll('.lab-card')];
 const groups = [...document.querySelectorAll('.group')];
-let filter = 'all';
+let topicFilter = 'all';
 function apply(){
   const q = search.value.trim().toLowerCase();
   let shown = 0;
   cards.forEach((card) => {
-    const ok = (filter === 'all' || card.dataset.category === filter) && (!q || card.dataset.title.toLowerCase().includes(q));
+    const ok = (topicFilter === 'all' || card.dataset.topics.split(' ').includes(topicFilter)) && (!q || card.dataset.title.toLowerCase().includes(q));
     card.hidden = !ok;
     if (ok) shown++;
   });
@@ -55,7 +58,7 @@ function apply(){
   document.querySelector('#empty').style.display = shown ? 'none' : 'block';
 }
 buttons.forEach((button) => button.onclick = () => {
-  filter = button.dataset.filter;
+  topicFilter = button.dataset.topic;
   buttons.forEach((item) => item.classList.toggle('active', item === button));
   apply();
 });

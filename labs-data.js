@@ -1,5 +1,12 @@
 /* المصدر المركزي لمعرض المختبرات والألعاب التفاعلية. */
 window.BANDAR_LAB_CATEGORIES = [
+  { id: 'first-secondary', title: 'أول ثانوي', description: 'مختبرات ودروس كيمياء 1' },
+  { id: 'second-secondary', title: 'ثاني ثانوي', description: 'مختبرات ودروس كيمياء 2' },
+  { id: 'third-secondary', title: 'ثالث ثانوي', description: 'مختبرات ودروس كيمياء 3' },
+  { id: 'games', title: 'ألعاب صفية', description: 'أنشطة مراجعة وتنافس جماعي' }
+];
+
+window.BANDAR_LAB_TOPICS = [
   { id: 'molecular', title: 'الجزيئات والروابط' },
   { id: 'elements', title: 'العناصر والتوزيع الإلكتروني' },
   { id: 'reactions', title: 'الأحماض والتفاعلات' },
@@ -11,7 +18,8 @@ window.BANDAR_LABS = [
   {
     id: 'gas-laws',
     title: 'مختبر قوانين الغازات',
-    category: 'gas-laws',
+    category: 'second-secondary',
+    topics: ['gas-laws'] ,
     description: 'استكشاف قوانين بويل وشارل وجاي-لوساك والقانون العام للغازات من خلال محاكاة تفاعلية ورسوم بيانية وتسجيل القراءات',
     meta: 'كيمياء 2-1 · الدرس 7-1 ←',
     icon: 'flask-conical',
@@ -21,7 +29,8 @@ window.BANDAR_LABS = [
   {
     id: 'ionic-metals-review',
     title: 'المركبات الأيونية والفلزات',
-    category: 'molecular',
+    category: 'second-secondary',
+    topics: ['molecular'] ,
     description: 'تكوين الأيونات والمركبات الأيونية، الشبكة البلورية، التسمية، الروابط الفلزية والسبائك',
     meta: 'كيمياء 2-1 · الفصل 3 ←',
     icon: 'layers-3',
@@ -31,7 +40,8 @@ window.BANDAR_LABS = [
   {
     id: 'covalent-bonds',
     title: 'مختبر الروابط التساهمية',
-    category: 'molecular',
+    category: 'third-secondary',
+    topics: ['molecular'] ,
     description: 'تشارك الإلكترونات وتراكيب لويس والسالبية والقطبية وأشكال الجزيئات وفق VSEPR',
     meta: 'مختبر تفاعلي متقدم ←',
     icon: 'share-2',
@@ -41,7 +51,8 @@ window.BANDAR_LABS = [
   {
     id: 'metallic-bond',
     title: 'مختبر الرابطة الفلزية',
-    category: 'molecular',
+    category: 'second-secondary',
+    topics: ['molecular'] ,
     description: 'نموذج بحر الإلكترونات وعلاقته بالتوصيل والطرق والسحب والصلادة والسبائك',
     meta: 'كيمياء 2-1 · الدرس 3-4 ←',
     icon: 'zap',
@@ -51,7 +62,8 @@ window.BANDAR_LABS = [
   {
     id: 'daily-molecules',
     title: 'جزيئات من حياتنا اليومية',
-    category: 'molecular',
+    category: 'third-secondary',
+    topics: ['molecular'] ,
     description: 'استكشاف نماذج ثلاثية الأبعاد لجزيئات ومركبات من الحياة اليومية مع التعرف إلى الذرات والروابط',
     meta: 'فتح الصفحة المستقلة ←',
     icon: 'atom',
@@ -61,7 +73,8 @@ window.BANDAR_LABS = [
   {
     id: 'molecular-shapes',
     title: 'أشكال الجزيئات',
-    category: 'molecular',
+    category: 'third-secondary',
+    topics: ['molecular'] ,
     description: 'تطبيق نموذج VSEPR لاستكشاف أشكال الجزيئات والتهجين وزوايا الروابط وأثر الأزواج غير الرابطة',
     meta: 'فتح الصفحة المستقلة ←',
     icon: 'atom',
@@ -71,7 +84,8 @@ window.BANDAR_LABS = [
   {
     id: 'molecular-structures',
     title: 'التراكيب الجزيئية',
-    category: 'molecular',
+    category: 'third-secondary',
+    topics: ['molecular'] ,
     description: 'التفريق بين الصيغة الجزيئية والبنائية ورسم تراكيب لويس وفهم الرنين والرابطة التساهمية التناسقية',
     meta: 'فتح الصفحة المستقلة ←',
     icon: 'share-2',
@@ -81,7 +95,8 @@ window.BANDAR_LABS = [
   {
     id: 'atomic-structure',
     title: 'مختبر مكونات الذرة',
-    category: 'elements',
+    category: 'first-secondary',
+    topics: ['elements'] ,
     description: 'تطور نماذج الذرة وتجارب اكتشاف الإلكترون والنواة والبروتون والنيوترون',
     meta: 'كيمياء 1 · أول ثانوي ←',
     icon: 'atom',
@@ -91,7 +106,8 @@ window.BANDAR_LABS = [
   {
     id: 'molecular',
     title: 'تدرج خواص العناصر',
-    category: 'elements',
+    category: 'first-secondary',
+    topics: ['elements'] ,
     description: 'استكشاف الاتجاهات الدورية ومقارنة خواص العناصر وطاقات التأين المتتالية',
     meta: 'فتح الصفحة المستقلة ←',
     icon: 'atom',
@@ -101,7 +117,8 @@ window.BANDAR_LABS = [
   {
     id: 'elements',
     title: 'العناصر والمركبات والجدول الدوري',
-    category: 'elements',
+    category: 'first-secondary',
+    topics: ['elements'] ,
     description: 'تمييز العناصر والمركبات والمخاليط واستكشاف مواضع العناصر في الجدول الدوري',
     meta: 'فتح الصفحة المستقلة ←',
     icon: 'layers',
@@ -111,7 +128,8 @@ window.BANDAR_LABS = [
   {
     id: 'lesson',
     title: 'مختبر التوزيع الإلكتروني',
-    category: 'elements',
+    category: 'first-secondary',
+    topics: ['elements'] ,
     description: 'تمثيل التوزيع الإلكتروني للعناصر بنموذج بور والترميز الإلكتروني ومخطط أوفباو وتمثيل لويس',
     meta: 'فتح الصفحة المستقلة ←',
     icon: 'book-open-check',
@@ -121,7 +139,8 @@ window.BANDAR_LABS = [
   {
     id: 'conductivity',
     title: 'خواص الأحماض والقواعد',
-    category: 'reactions',
+    category: 'second-secondary',
+    topics: ['reactions'] ,
     description: 'تمييز الأحماض والقواعد واختبار الأدلة والتوصيل الكهربائي وتفاعلها مع الفلزات والكربونات',
     meta: 'فتح الصفحة المستقلة ←',
     icon: 'zap',
@@ -131,7 +150,8 @@ window.BANDAR_LABS = [
   {
     id: 'acid-ph',
     title: 'قوة الأحماض والقواعد والرقم الهيدروجيني',
-    category: 'reactions',
+    category: 'second-secondary',
+    topics: ['reactions'] ,
     description: 'مقارنة قوة الأحماض والقواعد والرقم الهيدروجيني وثوابت التأين للأحماض والقواعد الضعيفة',
     meta: 'فتح الصفحة المستقلة ←',
     icon: 'flask-conical',
@@ -141,7 +161,8 @@ window.BANDAR_LABS = [
   {
     id: 'reaction-types',
     title: 'تصنيف التفاعلات الكيميائية',
-    category: 'reactions',
+    category: 'second-secondary',
+    topics: ['reactions'] ,
     description: 'تصنيف الأنواع الخمسة للتفاعلات وكتابة صيغها واستخدام سلاسل النشاط للتنبؤ بالإحلال الأحادي',
     meta: 'فتح الصفحة المستقلة ←',
     icon: 'shuffle',
@@ -151,7 +172,8 @@ window.BANDAR_LABS = [
   {
     id: 'redox',
     title: 'الأكسدة والاختزال',
-    category: 'reactions',
+    category: 'third-secondary',
+    topics: ['reactions'] ,
     description: 'تتبع انتقال الإلكترونات وحساب أعداد التأكسد وموازنة معادلات الأكسدة والاختزال',
     meta: 'فتح الصفحة المستقلة ←',
     icon: 'refresh-cw',
@@ -161,7 +183,8 @@ window.BANDAR_LABS = [
   {
     id: 'reactions-equations',
     title: 'التفاعلات والمعادلات',
-    category: 'reactions',
+    category: 'third-secondary',
+    topics: ['reactions'] ,
     description: 'التعرف على دلائل التغير الكيميائي وتمثيل التفاعلات بالمعادلات الكيميائية الموزونة',
     meta: 'فتح الصفحة المستقلة ←',
     icon: 'shuffle',
@@ -172,6 +195,7 @@ window.BANDAR_LABS = [
     id: 'compound-struggle',
     title: 'صراع المركبات',
     category: 'games',
+    topics: ['games'] ,
     description: 'مسابقة جماعية لمراجعة رموز العناصر والصيغ والمركبات والروابط الكيميائية',
     meta: 'فتح اللعبة ←',
     icon: 'trophy',
@@ -182,6 +206,7 @@ window.BANDAR_LABS = [
     id: 'tahsili-challenge',
     title: 'تحدي التحصيلي — كيمياء 1',
     category: 'games',
+    topics: ['games'] ,
     description: 'مسابقة فرق في خمسة محاور: مقدمة الكيمياء، خواص المادة، تركيب الذرة، التفاعلات الكيميائية، والمول',
     meta: 'فتح اللعبة ←',
     icon: 'trophy',
@@ -192,6 +217,7 @@ window.BANDAR_LABS = [
     id: 'chemistry-challenge',
     title: 'تحدي الكيمياء 1',
     category: 'games',
+    topics: ['games'] ,
     description: 'مراجعة تنافسية في مقدمة الكيمياء وخواص المادة وتركيب الذرة والتفاعلات والموازنة والمول',
     meta: 'فتح اللعبة ←',
     icon: 'gamepad-2',
