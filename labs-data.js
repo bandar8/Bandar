@@ -183,7 +183,7 @@ window.BANDAR_LABS = [
   {
     id: 'reactions-equations',
     title: 'التفاعلات والمعادلات',
-    category: 'third-secondary',
+    category: 'first-secondary',
     topics: ['reactions'] ,
     description: 'التعرف على دلائل التغير الكيميائي وتمثيل التفاعلات بالمعادلات الكيميائية الموزونة',
     meta: 'فتح الصفحة المستقلة ←',
