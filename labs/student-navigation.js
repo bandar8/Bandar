@@ -105,6 +105,29 @@
   `;
   document.body.prepend(bar);
 
+  // داخل وضع الطالب فقط، لا تُخرج أيقونة «الرئيسية» الطالب إلى ملف الشواهد.
+  // عند فتح المختبر بالطريقة العامة لا يُنفّذ هذا الجزء إطلاقًا.
+  document.querySelectorAll('a[href]').forEach(function (link) {
+    const rawHref = link.getAttribute('href');
+    if (!rawHref || rawHref.startsWith('#')) return;
+
+    try {
+      const url = new URL(rawHref, window.location.href);
+      const isHomeLink = url.origin === window.location.origin
+        && (url.pathname.endsWith('/index.html') || url.pathname.endsWith('/'));
+
+      if (!isHomeLink) return;
+
+      link.setAttribute('href', '../student-path.html');
+      link.setAttribute('aria-label', 'العودة إلى مسار الطالب');
+      link.setAttribute('title', 'العودة إلى مسار الطالب');
+      link.classList.add('student-mode-home-link');
+      link.innerHTML = '<i data-lucide="graduation-cap" aria-hidden="true"></i><span>مسار الطالب</span>';
+    } catch (_) {
+      // يظل الرابط الأصلي صالحًا إذا تعذر تحليله.
+    }
+  });
+
   // الحفاظ على وضع الطالب عند الانتقال بين المختبر السابق والتالي.
   document.addEventListener('click', function (event) {
     const link = event.target.closest('a[href]');
