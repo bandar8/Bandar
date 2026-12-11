@@ -10,6 +10,7 @@ window.BANDAR_LAB_TOPICS = [
   { id: 'molecular', title: 'الجزيئات والروابط' },
   { id: 'elements', title: 'العناصر والتوزيع الإلكتروني' },
   { id: 'reactions', title: 'الأحماض والتفاعلات' },
+  { id: 'mole', title: 'المول والكتلة المولية' },
   { id: 'gas-laws', title: 'الغازات وقوانينها' },
   { id: 'games', title: 'ألعاب صفية' }
 ];
@@ -102,6 +103,17 @@ window.BANDAR_LABS = [
     icon: 'share-2',
     preview: 'molecule',
     search: 'تراكيب لويس الرنين الروابط التساهمية التناسقية'
+  },
+  {
+    id: 'mole-chemistry-1',
+    title: 'عرض درس المول – كيمياء 1',
+    category: 'first-secondary',
+    topics: ['mole'],
+    description: 'عرض تفاعلي موسع للفصل الخامس: قياس المادة، الكتلة والمول، ومولات المركبات مع أمثلة وتدريبات ومحاكاة واختبار قصير',
+    meta: 'كيمياء 1 · الفصل 5 · عرض تفاعلي ←',
+    icon: 'scale',
+    preview: 'periodic',
+    search: 'المول قياس المادة الكتلة المولية مولات المركبات عدد أفوجادرو كيمياء 1 أول ثانوي'
   },
   {
     id: 'atomic-structure',
