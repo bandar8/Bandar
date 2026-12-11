@@ -449,9 +449,9 @@ var pqLast=-1,pqDone=false;
 function newPropQ(){
   var i;do{i=Math.floor(Math.random()*PROP_Q.length)}while(i===pqLast);pqLast=i;var Q=PROP_Q[i];pqDone=false;
   $('#propQ').innerHTML='<p>'+Q.desc+'</p><div class="opts"><button class="opt" data-v="acid">حمض</button><button class="opt" data-v="base">قاعدة</button></div><div id="pqFb"></div>';
-  $('#propQ .opt').forEach(function(b){b.onclick=function(){
+  $$('#propQ .opt').forEach(function(b){b.onclick=function(){
     if(pqDone)return;pqDone=true;var v=b.getAttribute('data-v');var ok=v===Q.ans;
-    $('#propQ .opt').forEach(function(x){x.disabled=true; if(x.getAttribute('data-v')===Q.ans)x.classList.add('right')});
+    $$('#propQ .opt').forEach(function(x){x.disabled=true; if(x.getAttribute('data-v')===Q.ans)x.classList.add('right')});
     if(!ok)b.classList.add('wrong'); else addPts(10);
     $('#pqFb').innerHTML='<div class="fb '+(ok?'ok':'no')+'">'+(ok?'صحيح!':'الإجابة الصحيحة: '+(Q.ans==='acid'?'حمض':'قاعدة'))+'</div><div class="row" style="margin-top:8px"><button class="btn" id="pqNext">مثال آخر</button></div>';
     $('#pqNext').onclick=newPropQ;
@@ -468,7 +468,7 @@ var COND_LIST=[
 var condIdx=0, condRan=false;
 function renderCondPick(){
   $('#condPick').innerHTML=COND_LIST.map(function(x,i){return '<button class="ionBtn'+(i===condIdx?' on':'')+'" data-i="'+i+'">'+x.name+'</button>'}).join('');
-  $('#condPick .ionBtn').forEach(function(b){b.onclick=function(){condIdx=+b.getAttribute('data-i');condRan=false;renderCond()}});
+  $$('#condPick .ionBtn').forEach(function(b){b.onclick=function(){condIdx=+b.getAttribute('data-i');condRan=false;renderCond()}});
 }
 function renderCond(){
   var x=COND_LIST[condIdx];
@@ -497,7 +497,7 @@ function popBubbles(n){
 }
 function renderReact(){
   $('#reactPick').innerHTML=REACT_LIST.map(function(x,i){return '<button class="ionBtn'+(i===reIdx?' on':'')+'" data-i="'+i+'">'+x.sub+'</button>'}).join('');
-  $('#reactPick .ionBtn').forEach(function(b){b.onclick=function(){reIdx=+b.getAttribute('data-i');$('#bubbles').innerHTML='';$('#reactInfo').textContent='اختر تجربة ثم اضغط "نفّذ التجربة".';renderReact()}});
+  $$('#reactPick .ionBtn').forEach(function(b){b.onclick=function(){reIdx=+b.getAttribute('data-i');$('#bubbles').innerHTML='';$('#reactInfo').textContent='اختر تجربة ثم اضغط "نفّذ التجربة".';renderReact()}});
   var x=REACT_LIST[reIdx];
   $('#tubeLiquid').style.background=x.color;
 }
@@ -521,9 +521,9 @@ var rqLast=-1,rqDone=false;
 function newReactQ(){
   var i;do{i=Math.floor(Math.random()*REACT_Q.length)}while(i===rqLast);rqLast=i;var Q=REACT_Q[i];rqDone=false;
   $('#reactQ').innerHTML='<p>ماذا يحدث في تفاعل: <b>'+Q.sub+'</b>؟</p><div class="opts">'+REACT_OPTS.map(function(t,i){return '<button class="opt" data-i="'+i+'">'+t+'</button>'}).join('')+'</div><div id="rqFb"></div>';
-  $('#reactQ .opt').forEach(function(b){b.onclick=function(){
+  $$('#reactQ .opt').forEach(function(b){b.onclick=function(){
     if(rqDone)return;rqDone=true;var i=+b.getAttribute('data-i');var ok=i===Q.ans;
-    $('#reactQ .opt').forEach(function(x,xi){x.disabled=true; if(xi===Q.ans)x.classList.add('right')});
+    $$('#reactQ .opt').forEach(function(x,xi){x.disabled=true; if(xi===Q.ans)x.classList.add('right')});
     if(!ok)b.classList.add('wrong'); else addPts(10);
     $('#rqFb').innerHTML='<div class="fb '+(ok?'ok':'no')+'">'+(ok?'صحيح!':'الإجابة الصحيحة: '+REACT_OPTS[Q.ans])+'</div><div class="row" style="margin-top:8px"><button class="btn" id="rqNext">مثال آخر</button></div>';
     $('#rqNext').onclick=newReactQ;
@@ -552,7 +552,7 @@ function renderSort(){
   bindSortClicks();
 }
 function bindSortClicks(){
-  $('#sortGame .sortBtn').forEach(function(b){
+  $$('#sortGame .sortBtn').forEach(function(b){
     if(b._bound)return; b._bound=true;
     b.onclick=function(){
       if(b.disabled)return;
@@ -567,7 +567,7 @@ function askSort(i,btn){
   wrap.className='row'; wrap.style.justifyContent='center'; wrap.style.marginTop='8px';
   wrap.innerHTML='<button class="btn" data-v="acid">حمض</button><button class="btn" data-v="base">قاعدة</button>';
   $('#sortScore').appendChild(wrap);
-  $('#sortScore .btn').forEach(function(cb){cb.onclick=function(){
+  $$('#sortScore .btn').forEach(function(cb){cb.onclick=function(){
     var v=cb.getAttribute('data-v'); var ok=v===x.type;
     sortTotal++; if(ok){sortScore++;addPts(10)}
     btn.disabled=true; btn.classList.add(ok?x.type:(x.type==='acid'?'base':'acid'));
@@ -599,9 +599,9 @@ function renderQuiz(){
   }
   var Q=QZ[qi], opts=shuffle(Q.o.map(function(t,i){return {t:t,c:i===Q.a}})); qAns=false;
   box.innerHTML='<div class="card"><div class="qn">السؤال '+(qi+1)+' من '+QZ.length+'</div><h3 style="margin:4px 0 0;font-size:1.15rem">'+Q.q+'</h3><div class="opts">'+opts.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+o.t+'</button>'}).join('')+'</div><div id="qFb"></div></div>';
-  $('#quiz .opt').forEach(function(b){b.onclick=function(){
+  $$('#quiz .opt').forEach(function(b){b.onclick=function(){
     if(qAns)return; qAns=true; var o=opts[+b.getAttribute('data-i')];
-    $('#quiz .opt').forEach(function(x,i){x.disabled=true; if(opts[i].c)x.classList.add('right')});
+    $$('#quiz .opt').forEach(function(x,i){x.disabled=true; if(opts[i].c)x.classList.add('right')});
     if(o.c){qs++; if(!qGiven[qi]){addPts(10)}} else b.classList.add('wrong');
     qGiven[qi]=true;
     $('#qFb').innerHTML='<div class="fb '+(o.c?'ok':'no')+'">'+(o.c?'إجابة صحيحة. ':'إجابة غير صحيحة. ')+Q.e+'</div><div class="row" style="margin-top:8px"><button class="btn pri" id="qNext">'+(qi===QZ.length-1?'النتيجة':'السؤال التالي')+'</button></div>';

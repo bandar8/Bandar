@@ -578,7 +578,7 @@ p{margin:0}
       el.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();checkCalc()}});
     });
     $$('.pm',calcRoot).forEach(function(b){b.addEventListener('click',function(){
-      var el=$('.cin[data-key="'+b.getAttribute('data-key')+'"]',calcRoot),v=el.value.trim();
+      var el=$('.cin[data-key="'+b.getAttribute('data-key')+'"]',calcRoot);if(!el)return;var v=el.value.trim();
       if(v.charAt(0)==='-'||v.charAt(0)==='−')v=v.slice(1);
       else if(v.charAt(0)==='+')v='-'+v.slice(1);
       else v='-'+v;
@@ -592,7 +592,7 @@ p{margin:0}
     var c=LAB[calc.i],I=cInfo(c),t=I.types[calc.k],ok=true,fb='',rest=c.z-I.sum;
     if(!t)return;
     calc.bad={};
-    function read(key){var el=$('.cin[data-key="'+key+'"]',calcRoot);calc.vals[key]=el.value;return pnum(el.value)}
+    function read(key){var el=$('.cin[data-key="'+key+'"]',calcRoot);if(!el)return NaN;calc.vals[key]=el.value;return pnum(el.value)}
     if(t==='A'){
       var hints=[];
       I.known.forEach(function(a,j){if(read('A'+j)!==a.a){ok=false;calc.bad['A'+j]=true;hints.push(a.s+': '+a.r)}});
