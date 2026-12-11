@@ -11,6 +11,7 @@ window.BANDAR_LAB_TOPICS = [
   { id: 'elements', title: 'العناصر والتوزيع الإلكتروني' },
   { id: 'reactions', title: 'الأحماض والتفاعلات' },
   { id: 'mole', title: 'المول والكتلة المولية' },
+  { id: 'electrochemistry', title: 'الكيمياء الكهربائية والتحليل الكهربائي' },
   { id: 'gas-laws', title: 'الغازات وقوانينها' },
   { id: 'games', title: 'ألعاب صفية' }
 ];
@@ -191,6 +192,17 @@ window.BANDAR_LABS = [
     icon: 'shuffle',
     preview: 'equation',
     search: 'أنواع التفاعلات الكيميائية تصنيفها'
+  },
+  {
+    id: 'electrolysis-chemistry-3',
+    title: 'مختبر التحليل الكهربائي – كيمياء 3',
+    category: 'third-secondary',
+    topics: ['electrochemistry'],
+    description: 'سبورة تفاعلية للدرس 4-3 تستكشف التحليل الكهربائي للماء ومصهور كلوريد الصوديوم وماء البحر والألومنيوم وتنقية النحاس والطلاء بالكهرباء',
+    meta: 'كيمياء 3 · الفصل 4 · الدرس 4-3 · عرض تفاعلي ←',
+    icon: 'zap',
+    preview: 'bars',
+    search: 'التحليل الكهربائي كيمياء 3 الكيمياء الكهربائية خلية داون ماء البحر الألومنيوم تنقية النحاس الطلاء بالكهرباء'
   },
   {
     id: 'redox',
