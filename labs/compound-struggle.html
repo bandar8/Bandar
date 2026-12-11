@@ -379,5 +379,6 @@ function tick(){cx.clearRect(0,0,cv.width,cv.height);parts.forEach(p=>{p.x+=p.vx
   parts=parts.filter(p=>p.life>0&&p.y<innerHeight+40);if(parts.length)requestAnimationFrame(tick);else cx.clearRect(0,0,cv.width,cv.height)}
 renderTeams();renderBoard();
 </script>
+  <script src="student-navigation.js?v=1"></script>
 </body>
 </html>
