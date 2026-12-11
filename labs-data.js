@@ -27,6 +27,17 @@ window.BANDAR_LABS = [
     search: 'الغازات قوانين بويل شارل جاي لوساك القانون العام الضغط الحجم الحرارة'
   },
   {
+    id: 'gas-laws-lesson-7-1',
+    title: 'عرض درس قوانين الغازات',
+    category: 'second-secondary',
+    topics: ['gas-laws'],
+    description: 'عرض تفاعلي موسع لقوانين بويل وشارل وجاي-لوساك والقانون العام مع محاكاة وحاسبة وتقويم وبطاقة خروج',
+    meta: 'كيمياء 2 · الدرس 7-1 · عرض تفاعلي ←',
+    icon: 'presentation',
+    preview: 'bars',
+    search: 'عرض درس قوانين الغازات بويل شارل جاي لوساك القانون العام الضغط الحجم الحرارة حاسبة تقويم'
+  },
+  {
     id: 'ionic-metals-review',
     title: 'المركبات الأيونية والفلزات',
     category: 'second-secondary',
