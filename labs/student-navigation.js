@@ -23,8 +23,8 @@
       justify-content: space-between;
       gap: 12px;
       width: min(1100px, calc(100% - 28px));
-      margin: 12px auto 0;
-      padding: 10px 14px;
+      margin: 8px auto 0;
+      padding: 8px 12px;
       border: 1px solid rgba(13, 123, 112, .22);
       border-radius: 14px;
       background: rgba(247, 252, 250, .96);
@@ -81,11 +81,13 @@
         align-items: stretch;
         flex-direction: column;
         gap: 8px;
-        margin-top: 8px;
-        padding: 9px;
+        margin-top: 6px;
+        padding: 7px 9px;
       }
       .student-return-link { justify-content: center; width: 100%; }
     }
+    /* في وضع الطالب يظهر شريط عودة واحد فقط، وتختفي روابط الموقع العامة المكررة. */
+    body.student-mode .bandar-site-nav { display: none !important; }
   `;
   document.head.appendChild(style);
 
