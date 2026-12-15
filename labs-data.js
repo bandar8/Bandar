@@ -8,6 +8,7 @@ window.BANDAR_LAB_CATEGORIES = [
 
 window.BANDAR_LAB_TOPICS = [
   { id: 'molecular', title: 'الجزيئات والروابط' },
+  { id: 'matter', title: 'خواص المادة والتغيرات' },
   { id: 'elements', title: 'العناصر والتوزيع الإلكتروني' },
   { id: 'reactions', title: 'الأحماض والتفاعلات' },
   { id: 'mole', title: 'المول والكتلة المولية' },
@@ -225,6 +226,17 @@ window.BANDAR_LABS = [
     icon: 'shuffle',
     preview: 'equation',
     search: 'التفاعلات المعادلات الكيميائية وزن المعادلات'
+  },
+  {
+    id: 'matter-properties-changes-chemistry-1',
+    title: 'المادة: الخواص والتغيرات',
+    category: 'first-secondary',
+    topics: ['matter'],
+    description: 'عرض تفاعلي شامل لخواص المادة والتغيرات الفيزيائية والكيميائية والمخاليط والعناصر والمركبات مع أنشطة تصنيف ومطابقة واختبارات قصيرة',
+    meta: 'كيمياء 1 · الفصل الثاني · عرض تفاعلي ←',
+    icon: 'flask-conical',
+    preview: 'bars',
+    search: 'المادة خواص المادة التغيرات الفيزيائية التغيرات الكيميائية المخاليط العناصر المركبات حالات المادة قانون حفظ الكتلة أول ثانوي كيمياء 1'
   },
   {
     id: 'compound-struggle',
