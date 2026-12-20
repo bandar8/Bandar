@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -18,7 +18,7 @@
   --f-math:"JetBrains Mono",ui-monospace,monospace;
   color-scheme:light;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+@media (prefers-color-scheme: dark) and (min-width:99999px) and (min-width:99999px){:root:not([data-theme="light"]){
   --board:#132430; --paper:#182c3a; --ink:#e9f1f6; --muted:#a3b4c0;
   --blue:#8bb8ff; --red:#ff9384; --green:#89daa8; --amber:#ffc46b; --violet:#c5a9ff; --pink:#ff8cc4; --teal:#6fe0e0;
   --tray:#24394a; --hi:rgba(255,212,90,.22); --line:#2a4255; --water:#3f78ab; --waterD:#8fc3f0;
@@ -215,7 +215,7 @@ body[data-tab="shapes"]{--board:#f7f3ff;--bg1:#e6d6ff;--bg2:#d6f5ee;--bg3:#ffe2f
 body[data-tab="types"]{--board:#fffaf0;--bg1:#ffe9c6;--bg2:#e0f3df;--bg3:#ffe3d6;--bg4:#f6ecd0}
 body[data-tab="amor"]{--board:#f4f5f8;--bg1:#dde3ec;--bg2:#ffe0dc;--bg3:#e4e7ee;--bg4:#e9e3f3}
 body[data-tab="eval"]{--bg1:#ffdcec;--bg2:#e3e0ff;--bg3:#dff6e8;--bg4:#ffe9f3}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body{--board:#132430!important;--bg1:#1d2f4a!important;--bg2:#2c1f3a!important;--bg3:#173a33!important;--bg4:#2a2050!important}}
+@media (prefers-color-scheme: dark) and (min-width:99999px) and (min-width:99999px){:root:not([data-theme="light"]) body{--board:#132430!important;--bg1:#1d2f4a!important;--bg2:#2c1f3a!important;--bg3:#173a33!important;--bg4:#2a2050!important}}
 header.top{background:linear-gradient(120deg,#3b2a8f 0%,#1b5fc1 40%,#1689a8 75%,#18a39b 100%)}
 header.top::before{content:"";position:absolute;inset:0;opacity:.18;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M0 0H60M0 0V60M0 0L60 60' stroke='white' stroke-width='1'/%3E%3Ccircle cx='0' cy='0' r='4' fill='white'/%3E%3C/svg%3E")}
 header.top>*{position:relative}
@@ -627,7 +627,7 @@ footer{color:#c9cff5!important}
  .steps3 li>span:first-child{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%)}
 }
 </style>
-</head>
+<style id="temporary-light-mode">html{color-scheme:light!important}</style><script id="temporary-light-mode-script">(function(){const root=document.documentElement;const forceLight=()=>{if(root.dataset.theme!=="light")root.dataset.theme="light";root.style.colorScheme="light"};forceLight();new MutationObserver(forceLight).observe(root,{attributes:true,attributeFilter:["data-theme"]})})();</script></head>
 <body data-tab="pre">
 <div id="scene" aria-hidden="true"><i class="orb" style="width:90px;height:90px;left:6%;top:55%;--oc:#ff4fa3;animation-delay:-0s"></i><i class="orb" style="width:54px;height:54px;left:82%;top:70%;--oc:#3ad1ff;animation-delay:-4s"></i><i class="orb" style="width:130px;height:130px;left:4%;top:88%;--oc:#ffd23f;animation-delay:-7s"></i><i class="orb" style="width:40px;height:40px;left:30%;top:82%;--oc:#7b5cff;animation-delay:-2s"></i><i class="orb" style="width:70px;height:70px;left:60%;top:92%;--oc:#00c2a8;animation-delay:-10s"></i></div>
 <div class="wrap">

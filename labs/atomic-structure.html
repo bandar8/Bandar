@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,7 +14,7 @@
   --sig:#1f6f6b; --pi:#5a4a8f; --a1:#2c6e8f;
   --ok:#1f7a4d; --ok-soft:#e1f2e7; --no:#b3392b; --no-soft:#fbe6e2;
 }
-@media (prefers-color-scheme: dark){
+@media (prefers-color-scheme: dark) and (min-width:99999px) and (min-width:99999px){
   :root:not([data-theme="light"]){
     --bg:#181410; --grid:#241f18; --surface:#221d16; --soft:#2a2419; --ink:#efe8db; --muted:#b4a891; --line:#3a3225;
     --btn:#efe8db; --btn-ink:#181410; --amber-soft:#3c2c14;
@@ -22,7 +22,7 @@
     --ok:#5fce8f; --ok-soft:#173324; --no:#e87c6d; --no-soft:#3a1e18;
   }
 }
-:root[data-theme="dark"]{
+:root[data-theme="dark-disabled"]{
   --bg:#181410; --grid:#241f18; --surface:#221d16; --soft:#2a2419; --ink:#efe8db; --muted:#b4a891; --line:#3a3225;
   --btn:#efe8db; --btn-ink:#181410; --amber-soft:#3c2c14;
   --sig:#4fbcb5; --pi:#a394e0; --a1:#6fb3d8;
@@ -197,7 +197,7 @@ body { direction: rtl; font-family: "IBM Plex Sans Arabic", Tahoma, Arial, sans-
 button, input, select, textarea { font-family: inherit; }
 [dir="ltr"], .ltr, .formula, .equation, .chem-formula { unicode-bidi: isolate; }
 </style>
-</head>
+<style id="temporary-light-mode">html{color-scheme:light!important}</style><script id="temporary-light-mode-script">(function(){const root=document.documentElement;const forceLight=()=>{if(root.dataset.theme!=="light")root.dataset.theme="light";root.style.colorScheme="light"};forceLight();new MutationObserver(forceLight).observe(root,{attributes:true,attributeFilter:["data-theme"]})})();</script></head>
 <body dir="rtl">
 <div class="app">
   <header class="top">

@@ -67,7 +67,7 @@
       width: 16px;
       height: 16px;
     }
-    @media (prefers-color-scheme: dark) {
+    @media (prefers-color-scheme: dark) and (min-width:99999px) and (min-width:99999px) {
       .student-return-bar {
         border-color: rgba(98, 200, 181, .35);
         background: rgba(19, 41, 47, .96);
