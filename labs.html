@@ -28,7 +28,7 @@ const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[char]));
 	const cardHtml = (lab) => `
-	  <a class="lab-card" data-category="${escapeHtml(lab.category)}" data-topics="${escapeHtml((lab.topics || []).join(' '))}" data-title="${escapeHtml(`${lab.title} ${lab.search || lab.description}`)}" href="labs/${encodeURIComponent(lab.id)}.html">
+		  <a class="lab-card" data-category="${escapeHtml(lab.category)}" data-topics="${escapeHtml((lab.topics || []).join(' '))}" data-title="${escapeHtml(`${lab.title} ${lab.search || lab.description}`)}" href="${(lab.id === 'madar-chemistry' ? 'labs/madar/' : `labs/${encodeURIComponent(lab.id)}.html`).trim()}">
     <span aria-hidden="true" class="lab-preview ${escapeHtml(lab.preview)}"><i></i></span>
     <span class="lab-icon"><i data-lucide="${escapeHtml(lab.icon)}"></i></span>
     <span class="lab-copy"><strong>${escapeHtml(lab.title)}</strong><small>${escapeHtml(lab.description)}</small><em>${escapeHtml(lab.meta)}</em></span>

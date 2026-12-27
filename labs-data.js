@@ -1,5 +1,6 @@
 /* المصدر المركزي لمعرض المختبرات والألعاب التفاعلية. */
 window.BANDAR_LAB_CATEGORIES = [
+  { id: 'madar-chemistry', title: 'منصة مدار الكيمياء', description: 'منصة تعلم تفاعلية مستقلة تضم أربعة مقررات و83 درسًا ومختبرات وتحديات وشهادات' },
   { id: 'first-secondary', title: 'أول ثانوي', description: 'مختبرات ودروس كيمياء 1' },
   { id: 'second-secondary', title: 'ثاني ثانوي', description: 'مختبرات ودروس كيمياء 2' },
   { id: 'third-secondary', title: 'ثالث ثانوي', description: 'مختبرات ودروس كيمياء 3' },
@@ -18,6 +19,17 @@ window.BANDAR_LAB_TOPICS = [
 ];
 
 window.BANDAR_LABS = [
+  {
+    id: 'madar-chemistry',
+    title: 'مدار الكيمياء',
+    category: 'madar-chemistry',
+    topics: [],
+    description: 'منصة تعلم تفاعلية مستقلة: اقرأ الفكرة، صِل البطاقات، حل التحديات، وجرّب المختبرات الافتراضية',
+    meta: '4 مقررات · 83 درسًا · منصة مستقلة ←',
+    icon: 'orbit',
+    preview: 'molecule',
+    search: 'مدار الكيمياء منصة تعليمية مقررات دروس تحديات مختبرات شهادات'
+  },
   {
     id: 'gas-laws',
     title: 'مختبر قوانين الغازات',

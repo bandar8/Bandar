@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مدار الكيمياء</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta name="claude:search" content="منصة كيمياء تفاعلية بالعربية للمرحلة الثانوية: كيمياء 1 و2-1 و2-2 و3 في 83 درسًا. يقرأ الطالب فكرة الدرس، ثم يلعب لعبة وصل، ثم يحل تحديًا فيه تلميحات وشهادة، ويجرب مختبرًا افتراضيًا. فيها لوحة معلم للنتائج والدروس الضعيفة. An Arabic interactive chemistry learning platform and quiz game with virtual lab, hints, certificates and teacher dashboard.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=Readex+Pro:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--p:#07525c;--p2:#0b7a84;--y:#ffc629;--a:#ff5d3d;--bg:light-dark(#ffffff,#06191d);--s:light-dark(#eef7f5,#0d2a30);--ink:light-dark(#0d2b31,#eaf6f5);--mut:light-dark(#4a666b,#a3c0c2);--ln:light-dark(#cfe2e0,#21464d);--ok:light-dark(#0b7d4b,#4fd898);--no:light-dark(#c4321a,#ff9179);--card:light-dark(#ffffff,#0d2a30);--t:light-dark(var(--p),#7fdbe0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-c=plum]{--p:#63204f;--p2:#94306f}:root[data-c=green]{--p:#14532d;--p2:#1f7d45}:root[data-c=blue]{--p:#173f8f;--p2:#2461cf}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 'Readex Pro',Tahoma,sans-serif;overflow-x:clip;padding-bottom:76px}
+h1,h2,h3,.d{font-family:'Baloo Bhaijaan 2','Readex Pro',Tahoma,sans-serif;line-height:1.25;margin:0;text-wrap:balance}
+p{margin:0}bdi{unicode-bidi:isolate}sub,sup{font-size:.68em;line-height:0}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.w{max-width:1080px;margin-inline:auto;padding-inline:max(16px,3vw)}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 22px;border:0;border-radius:14px;background:var(--p);color:#fff;font-weight:600;text-decoration:none}
+.b:active{transform:translateY(2px)}.b.y{background:var(--y);color:#2b2100}.b.g{background:var(--s);color:var(--ink)}.b[disabled]{opacity:.45;cursor:default}
+.mut{color:var(--mut)}.sm{font-size:14px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.nav{position:fixed;inset-inline:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--ln);display:flex;justify-content:space-around}
+.nav a{flex:1;display:grid;justify-items:center;gap:1px;padding:7px 2px 8px;min-height:60px;color:var(--mut);text-decoration:none;font-size:13px;font-weight:500}
+.nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav a[aria-current]{color:var(--t);font-weight:600}.nav a[aria-current] svg{fill:var(--y)}
+@media(min-width:900px){body{padding:64px 0 0}.nav{top:0;bottom:auto;border:0;border-bottom:1px solid var(--ln);justify-content:center;gap:6px}.nav a{flex:none;display:flex;align-items:center;gap:8px;padding:0 20px;height:64px;font-size:16px}}
+.quiz .nav{display:none}body.quiz{padding-top:0}
+</style>
+<nav class="nav" aria-label="أقسام المنصة">
+<a href="#home"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z"/><path d="M10 20v-5h4v5"/></svg>الرئيسية</a>
+<a href="#lab"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.500 19a1.500 1.500 0 0 0 1.300 2h12.400a1.500 1.500 0 0 0 1.300-2L14 9V3"/></svg>المختبر</a>
+<a href="#board"><svg viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H4c0 3 1 4 3 4M17 6h3c0 3-1 4-3 4M12 15v4M8 20h8"/></svg>الأوائل</a>
+</nav>
+<style>
+.hero{background:var(--p);color:#fff;overflow:hidden}
+.hero .w{display:grid;gap:4px;padding-top:26px}
+.hero h1{font-size:clamp(38px,9vw,64px);font-weight:800;line-height:1.05}
+.hero p{max-width:34em;color:#e3f4f3}
+.hero .row{margin-top:12px}
+.hero svg.sc{overflow:visible;display:block;width:100%;max-width:620px;margin:6px auto 0}
+@media(min-width:760px){.hero .w{grid-template-columns:1fr 1.15fr;align-items:end;column-gap:20px}.hero .tx{padding-bottom:54px}}
+@keyframes up{from{transform:translateY(0);opacity:.9}to{transform:translateY(-120px);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sway{50%{transform:translateX(-46px)}}
+.bub circle{animation:up 3.600s linear infinite}.orb{animation:spin 14s linear infinite;transform-box:view-box}
+.wv{animation:sway 5s ease-in-out infinite}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);background:var(--y);color:#2b2100}
+.stats div{padding:12px 6px;text-align:center}.stats b{display:block;font:800 28px/1.1 'Baloo Bhaijaan 2',Tahoma}
+.stats span{font-size:14px}
+section.p{padding-block:30px}
+section.p>h2{font-size:28px;margin-bottom:14px}
+.cs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,232px),1fr))}
+.cc{position:relative;display:block;overflow:hidden;border-radius:24px;padding:18px 20px;min-height:168px;color:#fff;text-decoration:none;background:var(--c)}
+.cc h3{font-size:31px;font-weight:800}.cc svg{position:absolute;inset-inline-end:-14px;bottom:-16px;width:168px;height:168px}
+.cc .bar{position:absolute;inset-inline-start:20px;bottom:20px;width:42%;height:12px;border-radius:9px;background:#0004;overflow:hidden}.cc .bar i{display:block;height:100%;background:var(--y);border-radius:9px}
+@media(min-width:1000px){.cc svg{width:116px;height:116px}}.cc:active{transform:scale(.985)}
+.play{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.pl{display:flex;gap:14px;align-items:center;text-align:start;padding:16px;border-radius:20px;border:0;background:var(--s);text-decoration:none;color:inherit}
+.pl svg{flex:none;width:58px;height:58px}.pl h3{font-size:20px}
+</style>
+<main id="v" tabindex="-1" style="outline:0"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="dlg"></dialog>
+<style>
+#toast{position:fixed;inset-inline:16px;bottom:90px;z-index:40;display:grid;justify-items:center;pointer-events:none}
+#toast span{background:var(--ink);color:var(--bg);padding:9px 18px;border-radius:12px;font-weight:500}
+dialog{border:0;border-radius:24px;padding:22px;width:min(440px,calc(100vw - 32px));background:var(--card);color:var(--ink)}dialog::backdrop{background:#04161acc}
+dialog h2{font-size:25px;margin-bottom:6px}
+label{display:block;margin-top:12px;font-weight:500}
+input,textarea,select{width:100%;min-height:48px;padding:10px 14px;border:2px solid var(--ln);border-radius:12px;background:var(--bg);font-size:16px}
+textarea{min-height:120px;resize:vertical}
+/* course */
+.top{background:var(--c,var(--p));color:#fff;padding-block:18px 24px;overflow:hidden;position:relative}
+.top a.bk,.top button.bk{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font-weight:500;background:none;border:0;padding:0}
+.top h1{font-size:clamp(32px,7vw,48px);font-weight:800}.top svg.big~*{max-width:54%}.top svg.big{position:absolute;inset-inline-end:-10px;top:10px;width:min(40vw,190px);height:min(40vw,190px);opacity:.7}
+.ch{padding-block:22px 4px}.ch h2{font-size:23px;padding-bottom:6px;border-bottom:3px solid var(--c)}
+.ls{display:flex;align-items:center;gap:14px;padding:10px 0;min-height:76px;border-bottom:1px solid var(--ln);text-decoration:none;color:inherit}
+.ls svg{flex:none;width:30px;height:62px}.ls b{font-weight:500;flex:1;line-height:1.5}.ls i{font-style:normal;font-weight:600}
+@media(min-width:800px){.lsg{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}}
+/* lesson */
+.id{display:grid;gap:10px;counter-reset:n;padding:0;margin:0;list-style:none}
+.id li{background:var(--s);border-radius:18px;padding:14px 18px;font-size:18px}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mt button{min-height:66px;border-radius:16px;border:2px solid var(--ln);background:var(--card);padding:8px 10px;font-weight:500;line-height:1.5}
+.mt button.on{border-color:var(--y);background:var(--y);color:#2b2100}.mt button.dn{background:var(--c);border-color:var(--c);color:#fff}
+@keyframes shk{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}.shk{animation:shk .18s 2;border-color:var(--no)!important}
+</style>
+<style>
+/* quiz */
+.qh{background:var(--c);color:#fff}.qh .w{display:flex;align-items:center;gap:8px;min-height:60px}
+.ib{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:#0003;color:#fff;padding:0}.ib svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.300;stroke-linecap:round;stroke-linejoin:round}
+.dots{flex:1;display:flex;gap:5px}.dots i{flex:1;height:9px;border-radius:9px;background:#0004}.dots i.r{background:#6ff0ae}.dots i.x{background:#ff9f8a}.dots i.n{background:var(--y)}
+.qz{display:grid;gap:14px;padding-block:14px 120px}
+.qt{display:flex;gap:14px;align-items:center}.qt svg{flex:none;width:84px;height:104px}.qt h1{font-size:clamp(20px,5.300vw,28px);font-weight:700;line-height:1.55}
+.op{display:grid;gap:10px}@media(min-width:760px){.op{grid-template-columns:1fr 1fr}}
+.op button{display:flex;align-items:center;gap:12px;text-align:start;min-height:58px;padding:8px 14px;border-radius:16px;border:2px solid var(--ln);background:var(--card);font-size:17px;font-weight:500}
+.op button span.k{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--s);font-weight:600}
+.op .on{border-color:var(--t);background:var(--s)}.op .r{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}.op .r .k{background:var(--ok);color:var(--bg)}
+.op .x{border-color:var(--no);box-shadow:inset 0 0 0 1px var(--no)}.op .x .k{background:var(--no);color:var(--bg)}
+.hn{background:#fff3c9;color:#3b2d00;border-radius:16px;padding:12px 16px}.ex{background:var(--s);border-radius:16px;padding:12px 16px}.ex b,.hn b{display:block}
+.ft{position:fixed;inset-inline:0;bottom:0;background:var(--bg);border-top:1px solid var(--ln);z-index:15}.ft .w{display:flex;gap:10px;padding-block:12px}.ft .b:last-child{flex:1}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+/* result */
+.res{text-align:center;display:grid;justify-items:center;gap:8px;padding-block:22px}
+.res svg.rg{width:190px;height:190px}.res h1{font-size:34px}
+.cert{width:100%;max-width:640px;border-radius:12px;display:block;border:1px solid var(--ln)}
+.mis{text-align:start;width:100%;display:grid;gap:10px}.mis div{background:var(--s);border-radius:16px;padding:12px 16px}.mis b{font-weight:600}
+</style>
+<style>
+/* lab + teacher */
+.stage{background:#06292f;color:#fff;border-radius:22px;overflow:hidden;position:relative}
+.stage svg,.stage canvas{display:block;width:100%}
+.ctl{display:grid;gap:12px;padding-block:16px}
+.sp{display:flex;align-items:center;justify-content:space-between;gap:10px}.sp .b{width:52px;padding:0;font-size:24px}.sp b{font:800 26px/1 'Baloo Bhaijaan 2',Tahoma;min-width:44px;text-align:center}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--a);min-height:44px}
+.big{font:800 30px/1.3 'Baloo Bhaijaan 2',Tahoma}
+.els{display:flex;flex-wrap:wrap;gap:8px}.els button{width:54px;height:54px;border-radius:50%;border:2px solid #0002;font-weight:600;direction:ltr}
+.kp{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--ln);border-block:1px solid var(--ln)}.kp div{background:var(--bg);padding:12px 4px}.kp b{display:block;font:800 32px/1.15 'Baloo Bhaijaan 2',Tahoma;color:var(--t)}
+@media(min-width:700px){.kp{grid-template-columns:repeat(4,1fr)}.kp div{padding-inline:14px}}
+.br{display:grid;grid-template-columns:minmax(0,9.500em) 1fr 3em;gap:10px;align-items:center;padding:6px 0;font-size:15px;line-height:1.5}.br span:nth-child(2){height:16px;border-radius:8px;background:var(--s);overflow:hidden}.br span i{display:block;height:100%;background:var(--k,var(--p2));border-radius:8px}
+.tg{display:grid;gap:30px}@media(min-width:800px){.tg{grid-template-columns:1fr 1fr}}.tg h2,.tc h2{font-size:23px;margin-bottom:8px}
+.tc{border-top:1px solid var(--ln);padding-block:22px}
+table{width:100%;border-collapse:collapse}td,th{padding:9px 4px;border-bottom:1px solid var(--ln);text-align:start;font-weight:500}
+.sw button{width:52px;height:52px;border-radius:14px;border:3px solid transparent}.sw button[aria-pressed=true]{border-color:var(--y)}
+.pod{display:flex;justify-content:center;align-items:end;gap:8px;text-align:center}.pod div{flex:1;max-width:150px;background:var(--p2);color:#fff;border-radius:16px 16px 0 0;padding:12px 6px}.pod div:nth-child(2){background:var(--y);color:#2b2100}.pod b{display:block;font:800 30px/1 'Baloo Bhaijaan 2',Tahoma}
+</style>
+<script src="mol.js"></script><script src="c1.js"></script><script src="c21.js"></script><script src="c22.js"></script><script src="c3.js"></script>
+<script src="core.js"></script><script src="lab.js"></script><script src="teacher.js"></script><script src="app.js"></script>
+<script src="../student-navigation.js"></script><script src="madar-student-activity.js"></script>
+</body>
+</html>

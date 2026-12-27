@@ -9,6 +9,10 @@
 
   if (!isStudentMode) return;
 
+  const studentPathHref = window.location.pathname.includes('/labs/madar/')
+    ? '../../student-path.html'
+    : '../student-path.html';
+
   document.documentElement.classList.add('student-mode');
   document.body.classList.add('student-mode');
 
@@ -100,7 +104,7 @@
       <i data-lucide="graduation-cap" aria-hidden="true"></i>
       وضع مسار الطالب
     </span>
-    <a class="student-return-link" href="../student-path.html" aria-label="العودة إلى مسار الطالب">
+    <a class="student-return-link" href="${studentPathHref}" aria-label="العودة إلى مسار الطالب">
       <i data-lucide="arrow-right" aria-hidden="true"></i>
       العودة إلى مسار الطالب
     </a>
@@ -139,7 +143,7 @@
     if (!link) return;
 
     const rawHref = link.getAttribute('href');
-    if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('../student-path.html')) return;
+    if (!rawHref || rawHref.startsWith('#') || rawHref === studentPathHref) return;
 
     try {
       const url = new URL(rawHref, window.location.href);
