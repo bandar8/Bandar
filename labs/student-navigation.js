@@ -127,7 +127,7 @@
 
       if (!isHomeLink && !isCatalogLink) return;
 
-      link.setAttribute('href', '../student-path.html');
+      link.setAttribute('href', studentPathHref);
       link.setAttribute('aria-label', 'العودة إلى مسار الطالب');
       link.setAttribute('title', 'العودة إلى مسار الطالب');
       link.classList.add(isCatalogLink ? 'student-mode-catalog-link' : 'student-mode-home-link');
